@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta and Basic Setup -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EVA Timer Simulation Interface for Orbital Operations" />
+  <title>Possibility 1 - EVA Timer</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- 3D Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- Main 3D Canvas Container -->
+  <div id="canvasContainer" aria-label="3D Simulation View"></div>
+
+  <!-- Heads-Up Display (HUD) -->
+  <div class="hud">
+
+    <!-- System Status Panel -->
+    <section id="status-panel" class="hud-panel show" aria-labelledby="status-title">
+      <h3 id="status-title">System Status</h3>
+      <div class="status-item">
+        <span class="status-label">Power</span>
+        <span class="status-value">Nominal</span>
+        <div class="status-indicator"></div>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Comms</span>
+        <span class="status-value">Uplink</span>
+        <div class="status-indicator"></div>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Thermal</span>
+        <span class="status-value">Stable</span>
+        <div class="status-indicator"></div>
+      </div>
+    </section>
+
+    <!-- Orbital Data Panel -->
+    <section id="data-panel" class="hud-panel show" aria-labelledby="orbital-title">
+      <h3 id="orbital-title">Orbital Parameters</h3>
+      <div class="data-grid">
+        <div class="data-item"><span class="data-label">Altitude</span><span id="altitude">...</span></div>
+        <div class="data-item"><span class="data-label">Velocity</span><span id="velocity">...</span></div>
+        <div class="data-item"><span class="data-label">Inclination</span><span id="inclination">...</span></div>
+        <div class="data-item"><span class="data-label">EVA Time</span><span id="evaTime">0.00s</span></div>
+      </div>
+    </section>
+
+    <!-- Anomaly Detection -->
+    <section id="anomaly-panel" class="hud-panel story-panel warning">
+      <h3>Anomaly Detected</h3>
+      <p>Unstable telemetry readings from Solar Array 1. Investigating...</p>
+    </section>
+
+    <!-- Critical Alert -->
+    <section id="alert-panel" class="hud-panel story-panel warning">
+      <h3>Critical Alert</h3>
+      <p>Micrometeoroid impact on Solar Array 1. EVA required.</p>
+      <button id="beginEvaBtn" class="hud-btn">Acknowledge & Begin EVA</button>
+    </section>
+
+    <!-- Mission Objective -->
+    <section id="objective-panel" class="hud-panel story-panel">
+      <h3>Mission Objective</h3>
+      <p>Astronaut in position. Reroute power couplings to bypass the damaged section.</p>
+      <button id="repairBtn" class="hud-btn">Perform Repair</button>
+    </section>
+
+    <!-- Tether Warning -->
+    <section id="tether-warning-panel" class="hud-panel story-panel warning">
+      <h3>⚠️ Warning ⚠️</h3>
+      <p>Power surge detected. Tether disconnected. MMU thruster malfunction!</p>
+    </section>
+
+    <!-- Comms Lost -->
+    <section id="comms-lost-panel" class="hud-panel story-panel">
+      <h3>Communications Lost</h3>
+      <p>
+        Signal lost... Trajectory decaying... Last known velocity vector:
+        <span id="last-velocity">—</span>
+      </p>
+      <button id="resetSimBtn" class="hud-btn">Reset Simulation</button>
+    </section>
+
+  </div>
+</body>
+</html>
